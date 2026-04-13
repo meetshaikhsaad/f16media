@@ -1,0 +1,994 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --f16-blue: #0C0FFF;
+    --f16-green: #39FF14;
+    --f16-dark: #03050A;
+    --f16-mid: #080C1A;
+    --f16-card: #0D1229;
+    --f16-border: rgba(57,255,20,0.25);
+    --f16-text: #e8ecff;
+    --f16-muted: #7080a0;
+  }
+
+  body-mock {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--f16-dark);
+    color: var(--f16-text);
+    overflow-x: hidden;
+  }
+
+  .site-wrap {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--f16-dark);
+    color: var(--f16-text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    background: rgba(3,5,10,0.96);
+    border-bottom: 1px solid var(--f16-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--f16-blue);
+    clip-path: polygon(0% 50%, 30% 0%, 100% 0%, 100% 100%, 30% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .nav-logo-icon::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 8px solid var(--f16-green);
+  }
+
+  .nav-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+
+  .nav-brand span { color: var(--f16-green); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--f16-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--f16-green); }
+
+  .nav-cta {
+    background: var(--f16-green);
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 10px 22px;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(57,255,20,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,255,20,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(12,15,255,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--f16-green);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 7vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: #fff;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .hero-title .accent { color: var(--f16-green); }
+
+  .hero-title-line2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 7vw, 76px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+    position: relative;
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--f16-muted);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+    position: relative;
+    max-width: 520px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--f16-blue);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--f16-green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 13px 32px;
+    border: 1px solid var(--f16-green);
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+
+  .btn-outline:hover { background: rgba(57,255,20,0.08); }
+
+  .hero-metrics {
+    display: flex;
+    gap: 60px;
+    margin-top: 72px;
+    position: relative;
+  }
+
+  .metric { text-align: center; }
+  .metric-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .metric-num span { color: var(--f16-green); }
+  .metric-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--f16-muted);
+    margin-top: 4px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 50px;
+    background: var(--f16-border);
+    align-self: center;
+  }
+
+  /* ── SERVICES ── */
+  .section {
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--f16-green);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--f16-green);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--f16-muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+  }
+
+  .svc-card {
+    background: var(--f16-card);
+    padding: 36px 28px;
+    border: 1px solid rgba(57,255,20,0.08);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+
+  .svc-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--f16-green);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .svc-card:hover { border-color: rgba(57,255,20,0.3); }
+  .svc-card:hover::before { transform: scaleX(1); }
+
+  .svc-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(12,15,255,0.2);
+    border: 1px solid rgba(12,15,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .svc-icon svg { width: 22px; height: 22px; stroke: var(--f16-blue); fill: none; stroke-width: 2; }
+
+  .svc-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .svc-desc {
+    font-size: 14px;
+    color: var(--f16-muted);
+    line-height: 1.6;
+  }
+
+  .svc-arrow {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    color: var(--f16-green);
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .svc-card:hover .svc-arrow { opacity: 1; }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--f16-blue);
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+  }
+
+  .about-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .about-title span { color: var(--f16-green); }
+
+  .about-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 24px 20px;
+  }
+
+  .about-stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--f16-green);
+  }
+
+  .about-stat-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(57,255,20,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,255,20,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cta-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-title span { color: var(--f16-green); }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--f16-muted);
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #020408;
+    border-top: 1px solid var(--f16-border);
+    padding: 60px 40px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(57,255,20,0.1);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .footer-brand-name span { color: var(--f16-green); }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--f16-muted);
+    line-height: 1.7;
+    max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--f16-green);
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li {
+    font-size: 14px;
+    color: var(--f16-muted);
+    padding: 5px 0;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-links li:hover { color: #fff; }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--f16-muted);
+    letter-spacing: 1px;
+  }
+
+  /* PAGE TABS */
+  .page-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 12px 40px;
+    background: var(--f16-mid);
+    border-bottom: 1px solid var(--f16-border);
+    overflow-x: auto;
+  }
+
+  .page-tab {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--f16-muted);
+    padding: 7px 18px;
+    cursor: pointer;
+    background: none;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .page-tab:hover { color: var(--f16-text); }
+  .page-tab.active { color: var(--f16-green); border-color: var(--f16-border); background: rgba(57,255,20,0.05); }
+
+  /* HIRE US FORM */
+  .hire-section {
+    padding: 80px 40px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--f16-muted);
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--f16-card);
+    border: 1px solid rgba(57,255,20,0.15);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--f16-green); }
+
+  .form-select {
+    width: 100%;
+    background: var(--f16-card);
+    border: 1px solid rgba(57,255,20,0.15);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    padding: 12px 16px;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* CAREERS */
+  .careers-section { padding: 80px 40px; }
+  .job-card {
+    background: var(--f16-card);
+    border: 1px solid rgba(57,255,20,0.08);
+    padding: 28px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .job-card:hover { border-color: rgba(57,255,20,0.3); }
+  .job-title-txt {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .job-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .job-tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border: 1px solid rgba(57,255,20,0.2);
+    color: var(--f16-green);
+    text-transform: uppercase;
+  }
+  .apply-btn {
+    background: transparent;
+    color: var(--f16-green);
+    border: 1px solid var(--f16-green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+  .apply-btn:hover { background: rgba(57,255,20,0.1); }
+</style>
+
+<div class="site-wrap">
+
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <div class="nav-brand">F16 <span>MEDIA</span></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+      <li><a href="#" onclick="showPage('about')" id="nav-about">About Us</a></li>
+      <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+      <li><a href="#" onclick="showPage('careers')" id="nav-careers">Careers</a></li>
+      <li><a href="#" onclick="showPage('hire')" id="nav-hire">Hire Us</a></li>
+    </ul>
+    <button class="nav-cta" onclick="showPage('hire')">GET STARTED</button>
+  </nav>
+
+  <div id="page-home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-eyebrow">&#9654; Taking Off Your Business Like an F16</div>
+      <h1 class="hero-title">LAUNCH YOUR<br><span class="accent">BUSINESS</span></h1>
+      <div class="hero-title-line2">BEYOND LIMITS</div>
+      <p class="hero-sub">F16 Media accelerates your brand with precision-grade marketing, web development, and media solutions.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('services')">OUR SERVICES</button>
+        <button class="btn-outline" onclick="showPage('hire')">HIRE US NOW</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-num">200<span>+</span></div>
+          <div class="metric-label">Projects Launched</div>
+        </div>
+        <div class="divider"></div>
+        <div class="metric">
+          <div class="metric-num">98<span>%</span></div>
+          <div class="metric-label">Client Satisfaction</div>
+        </div>
+        <div class="divider"></div>
+        <div class="metric">
+          <div class="metric-num">5<span>x</span></div>
+          <div class="metric-label">Average Growth</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section class="section" style="background: var(--f16-mid);">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Mission-Critical Services</h2>
+      <p class="section-sub">Built for speed, optimized for results. Every service engineered to outperform.</p>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="3,9 21,9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div class="svc-name">Website Development</div>
+          <div class="svc-desc">High-performance websites engineered to convert visitors into loyal customers.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </div>
+          <div class="svc-name">Air Duct Cleaning</div>
+          <div class="svc-desc">Professional HVAC solutions. Clean air, clean homes — delivered with precision.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <div class="svc-name">Brand Strategy</div>
+          <div class="svc-desc">Tactical brand positioning that cuts through the noise and owns the sky.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
+          </div>
+          <div class="svc-name">Digital Marketing</div>
+          <div class="svc-desc">Campaigns that fly at Mach speed. Reach your audience before competition does.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT STRIP -->
+    <div class="about-strip">
+      <div>
+        <div class="about-tag">&#9654; About F16 Media</div>
+        <h2 class="about-title">Built to <span>Break</span> the Sound Barrier</h2>
+        <p class="about-body">We're a full-throttle media agency that combines strategy, creativity, and technology. From sleek web builds to immaculate duct cleaning services, we operate at maximum velocity — always.</p>
+        <button class="btn-outline" onclick="showPage('about')">LEARN MORE</button>
+      </div>
+      <div class="about-right">
+        <div class="about-stat"><div class="about-stat-num">07+</div><div class="about-stat-label">Years in the field</div></div>
+        <div class="about-stat"><div class="about-stat-num">50+</div><div class="about-stat-label">Team members</div></div>
+        <div class="about-stat"><div class="about-stat-num">12</div><div class="about-stat-label">Industries served</div></div>
+        <div class="about-stat"><div class="about-stat-num">24/7</div><div class="about-stat-label">Support ready</div></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2 class="cta-title">Ready for <span>Takeoff?</span></h2>
+      <p class="cta-sub">Let F16 Media launch your business into orbit. No limits, no excuses.</p>
+      <button class="btn-primary" onclick="showPage('hire')">HIRE US TODAY</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">F16 <span>MEDIA</span></div>
+          <div class="footer-tagline">Taking Off Your Business Like an F16. Precision, power, and performance — always on mission.</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li onclick="showPage('home')">Home</li>
+            <li onclick="showPage('about')">About Us</li>
+            <li onclick="showPage('services')">Services</li>
+            <li onclick="showPage('careers')">Careers</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li>Web Development</li>
+            <li>Air Duct Cleaning</li>
+            <li>Digital Marketing</li>
+            <li>Brand Strategy</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li>info@f16media.com</li>
+            <li>+1 (800) F16-MEDIA</li>
+            <li>Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&#169; 2026 F16 Media. All rights reserved.</span>
+        <span>Privacy Policy &nbsp;&bull;&nbsp; Terms of Service</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SERVICES PAGE -->
+  <div id="page-services" style="display:none;">
+    <section class="section">
+      <div class="section-label">Full Arsenal</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">Every service mission-ready, performance-proven. Choose your flight plan.</p>
+      <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="3,9 21,9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+          <div class="svc-name">Website Development</div>
+          <div class="svc-desc">Custom-built, blazing-fast websites on WordPress, Astra, and modern stacks. Built to convert.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <div class="svc-name">Air Duct Cleaning</div>
+          <div class="svc-desc">Certified HVAC cleaning services. Breathe cleaner air with our professional team on-site.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <div class="svc-name">SEO & Digital Marketing</div>
+          <div class="svc-desc">Rank higher, reach further. Data-driven campaigns that dominate search and social.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+          <div class="svc-name">Brand Identity</div>
+          <div class="svc-desc">Logos, guidelines, visual systems. A brand as sharp as an F16 in flight.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+          <div class="svc-name">Social Media Management</div>
+          <div class="svc-desc">Content that breaks the mach barrier. Consistent posting, community building, measurable growth.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></div>
+          <div class="svc-name">Analytics & Reporting</div>
+          <div class="svc-desc">Mission debrief. Full-funnel reporting so you always know where you stand.</div>
+          <div class="svc-arrow">&#8599;</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div id="page-about" style="display:none;">
+    <div class="about-strip" style="grid-template-columns: 1fr; padding: 80px 40px;">
+      <div style="max-width: 700px;">
+        <div class="about-tag">&#9654; Who We Are</div>
+        <h2 class="about-title" style="font-size:40px;">We Are F16 <span>Media</span></h2>
+        <p class="about-body">Founded with a single mission — to take businesses from zero to Mach 2 — F16 Media is a full-service agency built on speed, precision, and relentless execution. From WordPress websites to air duct cleaning campaigns, we bring military-grade discipline to every project.</p>
+        <p class="about-body">Our team of designers, developers, and strategists operates like a squadron — tight, coordinated, and always on target. We don't just deliver results. We break records.</p>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-label">Our Values</div>
+      <h2 class="section-title">Engineered for Excellence</h2>
+      <div class="services-grid" style="grid-template-columns: repeat(3,1fr);">
+        <div class="svc-card"><div class="svc-name">Speed</div><div class="svc-desc">We operate at the speed of trust. Faster turnarounds, tighter deadlines, zero excuses.</div></div>
+        <div class="svc-card"><div class="svc-name">Precision</div><div class="svc-desc">Every pixel, every word, every strategy — calibrated for maximum impact.</div></div>
+        <div class="svc-card"><div class="svc-name">Integrity</div><div class="svc-desc">We fly straight. Honest pricing, transparent reporting, clear communication always.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HIRE US PAGE -->
+  <div id="page-hire" style="display:none;">
+    <section class="hire-section">
+      <div class="section-label">Ready for Launch</div>
+      <h2 class="section-title">Hire F16 Media</h2>
+      <p class="section-sub" style="margin-bottom:40px;">Tell us about your mission. We'll design the flight plan.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" placeholder="John Smith">
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Required</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Website Development</option>
+          <option>Air Duct Cleaning</option>
+          <option>Digital Marketing / SEO</option>
+          <option>Brand Identity</option>
+          <option>Social Media Management</option>
+          <option>Analytics & Reporting</option>
+          <option>Full Package</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget Range</label>
+        <select class="form-select">
+          <option value="">Select budget...</option>
+          <option>Under $1,000</option>
+          <option>$1,000 – $5,000</option>
+          <option>$5,000 – $15,000</option>
+          <option>$15,000+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Brief</label>
+        <textarea class="form-input" rows="5" placeholder="Tell us about your project, goals, and timeline..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; padding:16px; font-size:12px; margin-top:8px;">LAUNCH MY PROJECT &#8599;</button>
+    </section>
+  </div>
+
+  <!-- CAREERS PAGE -->
+  <div id="page-careers" style="display:none;">
+    <section class="careers-section">
+      <div class="section-label">Join the Squadron</div>
+      <h2 class="section-title" style="margin-bottom:12px;">Open Positions</h2>
+      <p class="section-sub">Fly with the best. We're always looking for talented people ready to break the sound barrier.</p>
+      <div class="job-card">
+        <div>
+          <div class="job-title-txt">Senior Web Developer</div>
+          <div class="job-tags"><span class="job-tag">Full-time</span><span class="job-tag">Remote</span><span class="job-tag">WordPress</span></div>
+        </div>
+        <button class="apply-btn">APPLY NOW</button>
+      </div>
+      <div class="job-card">
+        <div>
+          <div class="job-title-txt">Digital Marketing Specialist</div>
+          <div class="job-tags"><span class="job-tag">Full-time</span><span class="job-tag">Hybrid</span><span class="job-tag">SEO/PPC</span></div>
+        </div>
+        <button class="apply-btn">APPLY NOW</button>
+      </div>
+      <div class="job-card">
+        <div>
+          <div class="job-title-txt">Brand Designer</div>
+          <div class="job-tags"><span class="job-tag">Contract</span><span class="job-tag">Remote</span><span class="job-tag">Figma</span></div>
+        </div>
+        <button class="apply-btn">APPLY NOW</button>
+      </div>
+      <div class="job-card">
+        <div>
+          <div class="job-title-txt">HVAC Technician (Air Duct)</div>
+          <div class="job-tags"><span class="job-tag">Full-time</span><span class="job-tag">On-site</span><span class="job-tag">Certified</span></div>
+        </div>
+        <button class="apply-btn">APPLY NOW</button>
+      </div>
+      <div class="job-card">
+        <div>
+          <div class="job-title-txt">Social Media Manager</div>
+          <div class="job-tags"><span class="job-tag">Part-time</span><span class="job-tag">Remote</span><span class="job-tag">Content</span></div>
+        </div>
+        <button class="apply-btn">APPLY NOW</button>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+function showPage(name) {
+  const pages = ['home','services','about','hire','careers'];
+  pages.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.style.display = (p === name) ? 'block' : 'none';
+  });
+  const navMap = { home:'nav-home', services:'nav-services', about:'nav-about', hire:'nav-hire', careers:'nav-careers' };
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const activeNav = document.getElementById(navMap[name]);
+  if (activeNav) activeNav.classList.add('active');
+  return false;
+}
+</script>
